@@ -1,5 +1,32 @@
 # Changelog
 
+## [Unreleased] - step 2A: GUI foundation (no wizard pages yet)
+
+### Added
+- `assets/logo.svg` and `assets/logo.png` (USB stick + boot arrow + server rack, teal #19d3c5 to violet #7c5cff on
+  dark #0e1117). The PNG is rendered by the project's own pure-Python anti-aliased rasteriser + PNG encoder
+  (`gui/raster.py`, driven by `tools/make_logo.py`); no Pillow. `gui/icon.py` renders the window icon at runtime.
+- `gui` package: `theme` (palette, font choice, dark ttk style), `icons` (10 vector icons drawn on a Canvas),
+  `anim` (easing functions, colour blending, smoothing, tween; pure), `widgets` (RoundedButton with hover/press
+  animation, Card with hover glow, AnimatedProgressBar with eased fill, StatusChip, StepSidebar with
+  done/active/todo states, DarkModal with typed confirmation, Toast), `wizard` (pure state machine, see below),
+  `app` (shell window), `demo` (`python -m server_boot_kit.gui.demo`, widget gallery).
+- `wizard`: `WizardController` / `WizardState` / `WriteProgress` for the steps welcome, iso, identity, review, usb,
+  write, done. Next is gated by validation (`validate.py`, `answerfiles.NetworkConfig`): verified ISO, hostname,
+  user, SSH public keys or password hash, static network, acknowledgement for fully unattended installs, exact
+  typed device id, finished write. Changing the ISO/distro clears the "verified" flag; changing the device clears
+  the typed confirmation. Simulation defaults to ON and `SERVER_BOOT_KIT_SIMULATE=1` locks it ON. No tkinter import.
+- `python -m server_boot_kit` with no arguments opens the GUI shell; without tkinter or a display it prints a clear
+  message (exit code 1) and the CLI keeps working.
+- English and Spanish `gui.*` strings (parity-tested).
+- Tests: easing/blend, wizard gating, simulation lock, i18n parity, PNG validity (signature, CRCs, pixels), icon
+  drawing, headless import, and a GUI smoke test that skips cleanly without a display.
+- `tools/screenshot_demo.py` and `docs/screenshots/widgets.png` (real capture of the gallery under Xvfb).
+
+### Not verified
+Only run on Linux under Xvfb with Tk 8.6, with no window manager, no Windows, no HiDPI/scaling, no real
+GPU. The step pages and the wiring to the real engine do not exist yet (step 2B).
+
 ## [Unreleased] - step 1B: catalog, download, verify, ISO reader, devices, plan, write
 
 ### Added
