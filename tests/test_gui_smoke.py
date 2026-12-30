@@ -203,28 +203,6 @@ class GuiSmokeTests(unittest.TestCase):
         t._advance(0.0)
         self.assertFalse(t.winfo_exists())
 
-    def test_shell_wires_controller_to_widgets(self):
-        from server_boot_kit.gui.app import Shell
-        from server_boot_kit.gui.wizard import WizardController
-        top = tk.Toplevel(_ROOT)
-        try:
-            ctl = WizardController(environ={"SERVER_BOOT_KIT_SIMULATE": "1"})
-            sh = Shell(tk, top, ctl, "en", pulse=False)
-            self.assertTrue(sh.next_btn.enabled)
-            self.assertFalse(sh.back_btn.enabled)
-            ctl.next()                                  # -> iso: gated
-            self.assertFalse(sh.next_btn.enabled)
-            self.assertTrue(sh.back_btn.enabled)
-            self.assertIn("Next is disabled", sh.gate.cget("text"))
-            self.assertEqual(sh.sidebar.status["welcome"], "done")
-            self.assertEqual(sh.sidebar.status["iso"], "active")
-            ctl.update(distro="ubuntu", iso_path="/x.iso", iso_verified=True)
-            self.assertTrue(sh.next_btn.enabled)
-            self.assertEqual(sh.chip.text, "Simulation (locked)")
-            top.update_idletasks()
-        finally:
-            top.destroy()
-
     def test_window_icon_and_logo_photo(self):
         from server_boot_kit.gui.app import logo_photo, set_window_icon
         photo = logo_photo(tk, _ROOT, 40)

@@ -240,7 +240,7 @@ class HeadlessImportTests(unittest.TestCase):
     def test_launch_without_tkinter_prints_clear_message(self):
         r = self._run("import sys; sys.modules['tkinter'] = None\n"
                       "from server_boot_kit.gui.app import launch\nsys.exit(launch())")
-        self.assertEqual(r.returncode, 1)
+        self.assertEqual(r.returncode, 2)
         self.assertIn("server-boot-kit --help", r.stderr)
         self.assertIn("tkinter", r.stderr)
 
@@ -250,7 +250,7 @@ class HeadlessImportTests(unittest.TestCase):
         env.pop("WAYLAND_DISPLAY", None)
         r = subprocess.run([sys.executable, "-m", "server_boot_kit"], stdout=subprocess.PIPE,
                            stderr=subprocess.PIPE, env=env, universal_newlines=True)
-        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertEqual(r.returncode, 2, r.stderr)
         self.assertIn("server-boot-kit --help", r.stderr)
         self.assertNotIn("Traceback", r.stderr)
 

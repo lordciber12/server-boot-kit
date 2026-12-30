@@ -130,6 +130,15 @@ def _guard(issues, field_name, fn, *args):
     return None
 
 
+def validate_welcome(state):
+    """The welcome step is done once a known distribution is chosen."""
+    if not state.distro:
+        return [Issue("distro", "gui.err.distro_required", {})]
+    if state.distro not in DISTROS:
+        return [Issue("distro", "err.distro.unknown", {"value": state.distro})]
+    return []
+
+
 def validate_iso(state):
     issues = []
     if not state.distro:
@@ -188,7 +197,7 @@ def validate_usb(state):
 
 
 _VALIDATORS = {
-    "iso": validate_iso, "identity": validate_identity,
+    "welcome": validate_welcome, "iso": validate_iso, "identity": validate_identity,
     "review": validate_review, "usb": validate_usb,
 }
 

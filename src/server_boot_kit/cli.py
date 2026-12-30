@@ -24,6 +24,7 @@ def _build_parser():
     p.add_argument("--lang", choices=LANGS, default="en", help="message language")
     sub = p.add_subparsers(dest="command")
     sub.add_parser("version", help="print the version")
+    sub.add_parser("gui", help="open the graphical wizard (needs tkinter and a display; exit 2 otherwise)")
     g = sub.add_parser("generate", help="generate unattended-install answer files")
     g.add_argument("--distro", required=True, choices=DISTROS)
     g.add_argument("--hostname", required=True)
@@ -368,10 +369,17 @@ _COMMANDS = {"generate": _cmd_generate, "catalog": _cmd_catalog, "download": _cm
              "verify": _cmd_verify, "list-devices": _cmd_list_devices, "write": _cmd_write}
 
 
+def _cmd_gui(a):
+    from .gui import app          # lazy: the CLI must work without tkinter
+    return app.launch(a.lang)
+
+
 def main(argv=None):
     parser = _build_parser()
     a = parser.parse_args(argv)
     _LANG[0] = a.lang
+    if a.command == "gui":
+        return _cmd_gui(a)
     if a.command == "version":
         print(t("cli.version", a.lang, version=__version__))
         return 0
