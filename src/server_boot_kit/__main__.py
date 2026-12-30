@@ -2,9 +2,15 @@ import sys
 
 from .cli import main
 
+
+def run(argv=None):
+    """No arguments: open the GUI (exit 2 with a message on stderr when there is no tkinter/display).
+    Any arguments: the command line."""
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if not argv:
+        argv = ["gui"]
+    return main(argv)
+
+
 if __name__ == "__main__":
-    if len(sys.argv) == 1:
-        # No arguments: open the GUI shell (prints a clear message and exits 1 if it cannot).
-        from .gui.app import main as gui_main
-        sys.exit(gui_main())
-    sys.exit(main())
+    sys.exit(run())

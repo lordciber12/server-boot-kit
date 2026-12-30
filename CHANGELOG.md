@@ -1,5 +1,32 @@
 # Changelog
 
+## [Unreleased] - step 2B-1a: app window + Welcome page
+
+### Added
+- `gui/app.py` main window: dark, minimum 900x600, `StepSidebar` on the left, page container on the right,
+  Back/Next `RoundedButton`s at the bottom, EN/ES switch, simulation switch (ON by default, locked ON when
+  `SERVER_BOOT_KIT_SIMULATE=1`), Enter = Next, Esc = Back (both respect the validation gates). Switching language
+  rebuilds the window and keeps every choice (the `WizardController` state is the single source of truth).
+- `gui/pages`: `Page` base class (`on_enter`, `on_leave`, `can_advance`) and a minimal placeholder page for each of
+  the six steps after Welcome. `gui/transition.py`: page container with a short eased slide transition.
+- `gui/pages/welcome.py`: four distro cards (Ubuntu Server, Debian, Rocky, AlmaLinux) with simple original marks
+  drawn on a Canvas (`gui/distro_icons.py`, brand colours), hover glow, selection stored in `WizardState.distro`.
+  Next is disabled until a distro is chosen (new `validate_welcome` gate in `wizard.py`).
+- `gui/switch.py`: `Switch` (lockable) and `Segmented` controls.
+- `server-boot-kit gui` sub-command. English and Spanish strings for all of the above (parity-tested).
+- Tests: `tests/test_launch.py` (monkeypatched launch paths, headless), `tests/test_gui_app.py` (builds the app
+  and visits Welcome; skips cleanly without tkinter/display). `tools/screenshot_welcome.py` and
+  `docs/screenshots/page-1-welcome.png` (real capture under Xvfb, simulation mode).
+
+### Changed
+- `python -m server_boot_kit` with no arguments (and `server-boot-kit gui`) without tkinter or a display now prints a
+  friendly message on stderr and exits with code 2 (was 1). With a display it opens the app.
+- The old step-2A `Shell` window (header + progress bar) is replaced by the new app window.
+
+### Not verified
+Real USB, Windows, real ISOs/network, human visual review of the screenshot, Python 3.8 (run on Python 3.13 with
+Tk 8.6 under Xvfb, no window manager). Pages 2-7 are placeholders.
+
 ## [Unreleased] - step 2A: GUI foundation (no wizard pages yet)
 
 ### Added

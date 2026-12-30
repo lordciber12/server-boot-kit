@@ -106,12 +106,21 @@ class SimulationLockTests(unittest.TestCase):
 
 
 class GatingTests(unittest.TestCase):
-    def test_welcome_always_passes(self):
-        self.assertTrue(ctl().can_next())
+    def test_welcome_needs_a_known_distro(self):
+        c = ctl()
+        self.assertFalse(c.can_next())
+        self.assertEqual([i.key for i in c.issues()], ["gui.err.distro_required"])
+        self.assertFalse(c.next())
+        c.update(distro="nope")
+        self.assertEqual([i.key for i in c.issues()], ["err.distro.unknown"])
+        c.update(distro="rocky")
+        self.assertTrue(c.can_next())
 
     def test_iso_requires_distro_path_and_verification(self):
         c = ctl()
+        c.update(distro="ubuntu")
         c.next()
+        c.update(distro="")
         self.assertEqual(c.step, "iso")
         self.assertFalse(c.can_next())
         self.assertEqual([i.field for i in c.issues()], ["distro", "iso_path"])
