@@ -40,7 +40,11 @@ class AppTests(unittest.TestCase):
         self.assertEqual(self.top.title(), "Server Boot Kit")
         self.assertEqual(set(sh.pages), set(STEPS))
         self.assertIsInstance(sh.pages["welcome"], WelcomePage)
-        for s in STEPS[1:]:
+        from server_boot_kit.gui.pages.identity import IdentityPage
+        from server_boot_kit.gui.pages.iso import IsoPage
+        self.assertIsInstance(sh.pages["iso"], IsoPage)
+        self.assertIsInstance(sh.pages["identity"], IdentityPage)
+        for s in STEPS[3:]:
             self.assertIsInstance(sh.pages[s], PlaceholderPage)
         self.assertEqual(sh.current, "welcome")
         self.assertFalse(sh.back_btn.enabled)

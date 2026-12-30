@@ -209,7 +209,7 @@ _GUI = {
         "gui.page.welcome.title": "Build an unattended server USB",
         "gui.page.welcome.blurb": "Pick an official server ISO, verify it, set the hostname, user and SSH keys, and write a USB stick that installs by itself.",
         "gui.page.iso.title": "Choose and verify the server ISO",
-        "gui.page.iso.blurb": "Ubuntu, Debian, Rocky or AlmaLinux. The checksum must be verified before you can continue.",
+        "gui.page.iso.blurb": "Ubuntu, Debian, Rocky or AlmaLinux. The checksum must be verified before you can continue, unless you explicitly accept the risk.",
         "gui.page.identity.title": "Who can log in, and how is the server named?",
         "gui.page.identity.blurb": "Hostname, admin user, SSH PUBLIC keys and network settings.",
         "gui.page.review.title": "Review everything",
@@ -284,7 +284,7 @@ _GUI = {
         "gui.page.welcome.title": "Crea un USB de servidor desatendido",
         "gui.page.welcome.blurb": "Elige una ISO oficial de servidor, verifícala, define el nombre, el usuario y las claves SSH, y escribe una memoria USB que se instala sola.",
         "gui.page.iso.title": "Elige y verifica la ISO del servidor",
-        "gui.page.iso.blurb": "Ubuntu, Debian, Rocky o AlmaLinux. Hay que verificar la suma de comprobación para poder continuar.",
+        "gui.page.iso.blurb": "Ubuntu, Debian, Rocky o AlmaLinux. Hay que verificar la suma de comprobación para poder continuar, salvo que aceptes el riesgo de forma explícita.",
         "gui.page.identity.title": "¿Quién puede entrar y cómo se llama el servidor?",
         "gui.page.identity.blurb": "Nombre de host, usuario administrador, claves SSH PÚBLICAS y red.",
         "gui.page.review.title": "Revisa todo",
@@ -350,6 +350,11 @@ _GUI = {
 }
 STRINGS["en"].update(_GUI["en"])
 STRINGS["es"].update(_GUI["es"])
+
+from .i18n_pages import EN as _PAGES_EN, ES as _PAGES_ES  # noqa: E402
+
+STRINGS["en"].update(_PAGES_EN)
+STRINGS["es"].update(_PAGES_ES)
 
 
 def t(key, lang=DEFAULT_LANG, **params):

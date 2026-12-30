@@ -53,10 +53,13 @@ class PlaceholderPage(Page):
 
 
 def build_pages(shell, parent):
-    """One page per wizard step (welcome is the real page, the rest are placeholders)."""
+    """One page per wizard step (welcome, iso and identity are real, the rest are placeholders)."""
+    from .identity import IdentityPage
+    from .iso import IsoPage
     from .welcome import WelcomePage
+    real = {"welcome": WelcomePage, "iso": IsoPage, "identity": IdentityPage}
     pages = {}
     for step in STEPS:
-        cls = WelcomePage if step == "welcome" else type("Placeholder_" + step, (PlaceholderPage,), {"key": step})
+        cls = real.get(step) or type("Placeholder_" + step, (PlaceholderPage,), {"key": step})
         pages[step] = cls(shell, parent)
     return pages

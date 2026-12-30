@@ -1,5 +1,31 @@
 # Changelog
 
+## [Unreleased] - step 2B-1b: ISO page + Identity page
+
+### Added
+- `gui/pages/iso.py` (step 2): choose **Download** (worker thread + `queue.Queue`, animated progress bar, speed and
+  ETA, Cancel; resumes a partial download next time) or **Pick a local ISO file** (optionally checked against a pasted
+  SHA-256 or checksum-file text). Verification chips: checksum verified (green), signature NOT verified (amber),
+  failed (red). Next stays disabled until the ISO is verified, or until the user ticks the explicit "continue
+  unverified" checkbox, which also shows a red banner. The downloader and the local verifier are injectable.
+- `gui/pages/identity.py` (step 3): hostname, admin user, SSH public keys (paste, live per-line validation; private
+  keys are rejected with a clear message), optional password (kept only as a `$6$` sha512-crypt hash made by
+  `passwd.py`, never as plain text in the state), DHCP / static network (IP/CIDR, gateway, DNS), timezone, keyboard.
+  Next is disabled until every field is valid.
+- Non-tk logic in `gui/iso_logic.py` (`IsoController`, `BackgroundJob`, `SpeedTracker`, `real_downloader`) and
+  `gui/identity_logic.py` (`IdentityForm`, `check_keys`); the tk pages are thin.
+- `WizardState`: `iso_check`, `iso_unverified_ok`, `timezone`, `keyboard`; the ISO gate accepts the explicit opt-in
+  and the identity gate validates timezone and keyboard.
+- English and Spanish strings in `i18n_pages.py` (parity-tested). `tools/screenshot_pages.py` and
+  `docs/screenshots/page-2-iso.png`, `page-3-identity.png` (real captures under Xvfb, simulated data).
+- Tests: `test_iso_logic`, `test_identity_logic`, `test_wizard_2b1b`, `test_i18n_pages` (headless) and
+  `test_gui_pages` (visits pages 1-3 under a display; skips cleanly without one).
+
+### Not verified
+Real USB, Windows, real ISOs/network (the downloader is only tested with mocked HTTP helpers), the GPG signature
+path against real keys, human visual review of the screenshots, Python 3.8 (run on Python 3.13, Tk 8.6, Xvfb).
+Pages 4-7 are still placeholders.
+
 ## [Unreleased] - step 2B-1a: app window + Welcome page
 
 ### Added
