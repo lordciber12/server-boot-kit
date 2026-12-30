@@ -39,6 +39,8 @@ class WizardState:
     distro: str = ""
     iso_path: str = ""
     iso_verified: bool = False       # only ever set after a real checksum check (by the page code)
+    iso_check: str = ""              # last verify.* state, or "failed" (drives the chips; "" = unchecked)
+    iso_unverified_ok: bool = False  # explicit opt-in to continue with an unverified ISO
     hostname: str = ""
     username: str = ""
     ssh_keys: List[str] = field(default_factory=list)
@@ -47,6 +49,8 @@ class WizardState:
     address: str = ""
     gateway: str = ""
     dns: str = ""
+    timezone: str = "UTC"
+    keyboard: str = "us"
     fully_unattended: bool = False   # erases the TARGET machine's disk without asking
     unattended_ack: bool = False     # user acknowledged the above on the review page
     device: str = ""                 # device id such as /dev/sdb or PhysicalDrive2
@@ -147,7 +151,7 @@ def validate_iso(state):
         issues.append(Issue("distro", "err.distro.unknown", {"value": state.distro}))
     if not (state.iso_path or "").strip():
         issues.append(Issue("iso_path", "gui.err.iso_required", {}))
-    elif not state.iso_verified:
+    elif not state.iso_verified and not state.iso_unverified_ok:
         issues.append(Issue("iso_verified", "gui.err.iso_unverified", {}))
     return issues
 
@@ -156,6 +160,8 @@ def validate_identity(state):
     issues = []
     _guard(issues, "hostname", v.validate_hostname, state.hostname)
     _guard(issues, "username", v.validate_username, state.username)
+    _guard(issues, "timezone", v.validate_timezone, state.timezone)
+    _guard(issues, "keyboard", v.validate_keyboard_layout, state.keyboard)
     good_keys = 0
     for i, key in enumerate(state.ssh_keys):
         if _guard(issues, "ssh_keys", v.validate_ssh_public_key, key) is not None:
@@ -246,8 +252,13 @@ class WizardController(object):
                 raise AttributeError("unknown wizard field %r" % name)
         st = self.state
         if ("iso_path" in fields and fields["iso_path"] != st.iso_path or
-                "distro" in fields and fields["distro"] != st.distro) and "iso_verified" not in fields:
-            st.iso_verified = False
+                "distro" in fields and fields["distro"] != st.distro):
+            if "iso_verified" not in fields:
+                st.iso_verified = False
+            if "iso_check" not in fields:
+                st.iso_check = ""
+            if "iso_unverified_ok" not in fields:
+                st.iso_unverified_ok = False
         if "device" in fields and fields["device"] != st.device and "device_confirm_text" not in fields:
             st.device_confirm_text = ""
         if "fully_unattended" in fields and not fields["fully_unattended"]:
