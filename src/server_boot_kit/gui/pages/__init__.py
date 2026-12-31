@@ -35,6 +35,18 @@ class Page(object):
         """Extra gate on top of the controller's validation (default: the controller decides)."""
         return not self.ctl.issues()
 
+    def next_enabled(self):
+        """Whether the Next button is enabled (a page may enable it before the controller's gate passes,
+        when pressing Next itself performs the last step, e.g. the typed confirmation on the USB page)."""
+        return bool(self.ctl.can_next() and self.can_advance())
+
+    def before_next(self):
+        """Runs when Next is pressed, before the controller's gate; return False to stay on the page."""
+        return True
+
+    def on_refresh(self):
+        """Called whenever the shell refreshes (any state change) while this page is current."""
+
 
 class PlaceholderPage(Page):
     """Minimal page for steps whose real UI arrives later."""
@@ -53,11 +65,13 @@ class PlaceholderPage(Page):
 
 
 def build_pages(shell, parent):
-    """One page per wizard step (welcome, iso and identity are real, the rest are placeholders)."""
+    """One page per wizard step (welcome, iso, identity, review and usb are real; write and done are placeholders)."""
     from .identity import IdentityPage
     from .iso import IsoPage
+    from .review import ReviewPage
+    from .usb import UsbPage
     from .welcome import WelcomePage
-    real = {"welcome": WelcomePage, "iso": IsoPage, "identity": IdentityPage}
+    real = {"welcome": WelcomePage, "iso": IsoPage, "identity": IdentityPage, "review": ReviewPage, "usb": UsbPage}
     pages = {}
     for step in STEPS:
         cls = real.get(step) or type("Placeholder_" + step, (PlaceholderPage,), {"key": step})

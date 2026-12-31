@@ -119,7 +119,7 @@ class Shell(object):
 
     def go_next(self):
         page = self.pages[self.ctl.step]
-        return bool(page.can_advance() and self.ctl.next())
+        return bool(page.next_enabled() and page.before_next() and self.ctl.next())
 
     def go_back(self):
         return self.ctl.back()
@@ -148,7 +148,7 @@ class Shell(object):
     def refresh(self):
         c, lang = self.ctl, self.lang
         self.sidebar.set_status(dict((s, c.step_status(s)) for s in STEPS))
-        self.next_btn.set_enabled(bool(c.can_next() and self.pages[c.step].can_advance()))
+        self.next_btn.set_enabled(self.pages[c.step].next_enabled())
         self.back_btn.set_enabled(c.can_back())
         self.sim_switch.set(c.state.simulation, c.simulation_locked)
         if c.simulation_locked:
@@ -157,6 +157,7 @@ class Shell(object):
             self.chip.set("warn", t("gui.chip.simulation", lang))
         else:
             self.chip.set("error", t("gui.chip.live", lang))
+        self.pages[c.step].on_refresh()
 
 
 def launch(lang="en", environ=None, exit_after=None, animate=True):
