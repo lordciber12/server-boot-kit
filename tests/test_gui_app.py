@@ -44,7 +44,11 @@ class AppTests(unittest.TestCase):
         from server_boot_kit.gui.pages.iso import IsoPage
         self.assertIsInstance(sh.pages["iso"], IsoPage)
         self.assertIsInstance(sh.pages["identity"], IdentityPage)
-        for s in STEPS[3:]:
+        from server_boot_kit.gui.pages.review import ReviewPage
+        from server_boot_kit.gui.pages.usb import UsbPage
+        self.assertIsInstance(sh.pages["review"], ReviewPage)
+        self.assertIsInstance(sh.pages["usb"], UsbPage)
+        for s in STEPS[5:]:
             self.assertIsInstance(sh.pages[s], PlaceholderPage)
         self.assertEqual(sh.current, "welcome")
         self.assertFalse(sh.back_btn.enabled)

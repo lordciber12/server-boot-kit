@@ -1,5 +1,30 @@
 # Changelog
 
+## [Unreleased] - step 2B-2a: Review page + USB page
+
+### Added
+- `gui/pages/review.py` (step 4): four summary cards (distribution, ISO verification state, host/user/access,
+  network) and the generated answer file in a **read-only** Text widget with syntax highlighting (YAML, preseed,
+  kickstart). The password hash is masked (`$6$********`) and SSH keys are shortened; the real values never reach
+  the widget. The **"Fully unattended install"** checkbox is OFF by default (the installer asks before erasing a
+  disk); turning it on shows a red warning and an extra acknowledgement that Next requires.
+- `gui/pages/usb.py` (step 5): one card per device (id, size, model, bus) from `devices.py`; only safe removable
+  devices are offered (system, fixed, empty, read-only disks never are), nothing is preselected, a Refresh button,
+  a drawn empty state, a visible simulation switch. Selecting a card and pressing **Next** opens the `DarkModal`,
+  which needs the exact device id (no "yes", no "yes to all"); the confirmation is stored in the wizard state only
+  after it matched.
+- Non-tk logic: `gui/review_logic.py` (`mask_secrets`, `highlight`, `summary_cards`, `ReviewController`) and
+  `gui/usb_logic.py` (`UsbController`: filtering, selection gate, typed confirmation).
+- Page hooks `next_enabled()`, `before_next()` and `on_refresh()` (defaults keep the old behaviour).
+- English and Spanish strings in `i18n_review_usb.py`; parity test `test_i18n_review_usb`.
+- Tests: `test_review_logic`, `test_usb_logic` (headless), `test_gui_pages_45` (visits pages 1-5 with fake devices
+  and ISO state; skips without a display). `tools/screenshot_review_usb.py` and
+  `docs/screenshots/page-4-review.png`, `page-5-usb.png` (real captures under Xvfb, simulated data).
+
+### Not verified
+Real USB devices, Windows, real ISOs/network, human visual review of the screenshots, Python 3.8 (run on Python
+3.13, Tk 8.6, Xvfb). Page 6 (Write) and 7 (Done) are still placeholders; nothing is written to any device.
+
 ## [Unreleased] - step 2B-1b: ISO page + Identity page
 
 ### Added
