@@ -1,0 +1,8 @@
+# Template for GitHub's "Sponsor" button. NOT active here: .github/ is protected in this workflow.
+# The owner: copy this file to .github/FUNDING.yml, replace every TODO with a REAL account or URL
+# (delete the lines you do not use) and remove this comment.
+# Nothing below is a real account; do not publish the TODO values.
+
+# github: [TODO-github-sponsors-username]
+# ko_fi: TODO-ko-fi-username
+# custom: ["TODO-paypal-link"]

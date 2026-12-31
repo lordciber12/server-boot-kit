@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 668" width="1000" height="668" role="img" aria-labelledby="t d">
+<title id="t">Mockup: Page 1: Welcome (distribution cards)</title>
+<desc id="d">Hand-authored illustration of the wizard page layout. Not a screenshot of the running program.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#19d3c5"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>
+<rect x="0" y="0" width="1000" height="640" rx="0" fill="#0e1117" />
+<rect x="0" y="0" width="250" height="640" rx="0" fill="#151a23" />
+<rect x="24" y="28" width="40" height="40" rx="10" fill="#0e1117" stroke="#19d3c5" stroke-width="1" />
+<text x="76" y="54" font-size="15" fill="#e6edf3" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Server Boot Kit</text>
+<circle cx="40" cy="125" r="12" fill="none" stroke="#7c5cff" stroke-width="2.5"/>
+<circle cx="40" cy="125" r="4" fill="#7c5cff"/>
+<text x="66" y="130" font-size="13" fill="#e6edf3" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Welcome</text>
+<circle cx="40" cy="183" r="11" fill="none" stroke="#556072" stroke-width="2"/>
+<text x="66" y="188" font-size="13" fill="#556072" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Server ISO</text>
+<circle cx="40" cy="241" r="11" fill="none" stroke="#556072" stroke-width="2"/>
+<text x="66" y="246" font-size="13" fill="#556072" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Identity &amp; access</text>
+<circle cx="40" cy="299" r="11" fill="none" stroke="#556072" stroke-width="2"/>
+<text x="66" y="304" font-size="13" fill="#556072" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Review</text>
+<circle cx="40" cy="357" r="11" fill="none" stroke="#556072" stroke-width="2"/>
+<text x="66" y="362" font-size="13" fill="#556072" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">USB stick</text>
+<circle cx="40" cy="415" r="11" fill="none" stroke="#556072" stroke-width="2"/>
+<text x="66" y="420" font-size="13" fill="#556072" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Write</text>
+<circle cx="40" cy="473" r="11" fill="none" stroke="#556072" stroke-width="2"/>
+<text x="66" y="478" font-size="13" fill="#556072" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Done</text>
+<rect x="286" y="22" width="36" height="18" rx="9" fill="#f5a524" />
+<circle cx="313" cy="31" r="7" fill="#ffffff"/>
+<text x="332" y="35" font-size="10" fill="#8b98a9" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Simulation</text>
+<rect x="398" y="21" width="92" height="20" rx="10" fill="#1a212d" stroke="#f5a524" stroke-width="1" />
+<text x="409" y="35" font-size="10" fill="#f5a524" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Simulation</text>
+<rect x="854" y="20" width="110" height="24" rx="12" fill="#1a212d" stroke="#273142" stroke-width="1" />
+<rect x="858" y="22" width="48" height="20" rx="10" fill="#19d3c5" />
+<text x="882" y="36" font-size="11" fill="#06121a" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="middle">EN</text>
+<text x="934" y="36" font-size="11" fill="#8b98a9" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="middle">ES</text>
+<text x="286" y="84" font-size="22" fill="#e6edf3" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Build an unattended server USB</text>
+<text x="286" y="112" font-size="12" fill="#8b98a9" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Pick an official server ISO, verify it, set the hostname, user and SSH keys, and write a USB stick.</text>
+<rect x="814" y="588" width="150" height="38" rx="19.0" fill="#1a212d" opacity="0.5"/>
+<text x="889.0" y="611.0" font-size="12" fill="#8b98a9" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="middle">Next  →</text>
+<text x="286" y="150" font-size="15" fill="#e6edf3" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Choose the distribution you want to install on your server.</text>
+<rect x="286" y="172" width="332" height="112" rx="8" fill="#1a212d" stroke="#7c5cff" stroke-width="2" />
+<circle cx="328" cy="228" r="26" fill="none" stroke="#19d3c5" stroke-width="3"/>
+<text x="328" y="235" font-size="20" fill="#19d3c5" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="middle">U</text>
+<text x="368" y="216" font-size="15" fill="#e6edf3" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Ubuntu Server</text>
+<text x="368" y="238" font-size="10" fill="#8b98a9" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Popular LTS releases, unattended with</text>
+<text x="368" y="252" font-size="10" fill="#8b98a9" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">cloud-init autoinstall.</text>
+<rect x="632" y="172" width="332" height="112" rx="8" fill="#1a212d" stroke="#273142" stroke-width="1" />
+<circle cx="674" cy="228" r="26" fill="none" stroke="#19d3c5" stroke-width="3"/>
+<text x="674" y="235" font-size="20" fill="#19d3c5" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="middle">D</text>
+<text x="714" y="216" font-size="15" fill="#e6edf3" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Debian</text>
+<text x="714" y="238" font-size="10" fill="#8b98a9" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Stable and minimal, unattended with</text>
+<text x="714" y="252" font-size="10" fill="#8b98a9" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">a preseed file.</text>
+<rect x="286" y="298" width="332" height="112" rx="8" fill="#1a212d" stroke="#273142" stroke-width="1" />
+<circle cx="328" cy="354" r="26" fill="none" stroke="#19d3c5" stroke-width="3"/>
+<text x="328" y="361" font-size="20" fill="#19d3c5" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="middle">R</text>
+<text x="368" y="342" font-size="15" fill="#e6edf3" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Rocky Linux</text>
+<text x="368" y="364" font-size="10" fill="#8b98a9" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">RHEL-compatible, unattended with</text>
+<text x="368" y="378" font-size="10" fill="#8b98a9" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">a Kickstart file.</text>
+<rect x="632" y="298" width="332" height="112" rx="8" fill="#1a212d" stroke="#273142" stroke-width="1" />
+<circle cx="674" cy="354" r="26" fill="none" stroke="#19d3c5" stroke-width="3"/>
+<text x="674" y="361" font-size="20" fill="#19d3c5" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="middle">A</text>
+<text x="714" y="342" font-size="15" fill="#e6edf3" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">AlmaLinux</text>
+<text x="714" y="364" font-size="10" fill="#8b98a9" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">RHEL-compatible and community run,</text>
+<text x="714" y="378" font-size="10" fill="#8b98a9" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">unattended with Kickstart.</text>
+<text x="286" y="450" font-size="12" fill="#19d3c5" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Selected: Ubuntu Server</text>
+<rect x="0" y="640" width="1000" height="28" fill="#000"/>
+<text x="500" y="659" font-size="13" fill="#f5a524" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="middle">MOCKUP / ILLUSTRATION — not a screenshot. Page 1: Welcome (distribution cards)</text>
+</svg>

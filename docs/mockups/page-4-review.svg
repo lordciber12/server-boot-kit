@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 668" width="1000" height="668" role="img" aria-labelledby="t d">
+<title id="t">Mockup: Page 4: Review (summary cards, masked answer file, unattended OFF)</title>
+<desc id="d">Hand-authored illustration of the wizard page layout. Not a screenshot of the running program.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#19d3c5"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>
+<rect x="0" y="0" width="1000" height="640" rx="0" fill="#0e1117" />
+<rect x="0" y="0" width="250" height="640" rx="0" fill="#151a23" />
+<rect x="24" y="28" width="40" height="40" rx="10" fill="#0e1117" stroke="#19d3c5" stroke-width="1" />
+<text x="76" y="54" font-size="15" fill="#e6edf3" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Server Boot Kit</text>
+<circle cx="40" cy="125" r="11" fill="#19d3c5"/>
+<path d="M35 125 l4 4 l7 -8" stroke="#06121a" stroke-width="2.4" fill="none"/>
+<text x="66" y="130" font-size="13" fill="#e6edf3" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Welcome</text>
+<circle cx="40" cy="183" r="11" fill="#19d3c5"/>
+<path d="M35 183 l4 4 l7 -8" stroke="#06121a" stroke-width="2.4" fill="none"/>
+<text x="66" y="188" font-size="13" fill="#e6edf3" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Server ISO</text>
+<circle cx="40" cy="241" r="11" fill="#19d3c5"/>
+<path d="M35 241 l4 4 l7 -8" stroke="#06121a" stroke-width="2.4" fill="none"/>
+<text x="66" y="246" font-size="13" fill="#e6edf3" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Identity &amp; access</text>
+<circle cx="40" cy="299" r="12" fill="none" stroke="#7c5cff" stroke-width="2.5"/>
+<circle cx="40" cy="299" r="4" fill="#7c5cff"/>
+<text x="66" y="304" font-size="13" fill="#e6edf3" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Review</text>
+<circle cx="40" cy="357" r="11" fill="none" stroke="#556072" stroke-width="2"/>
+<text x="66" y="362" font-size="13" fill="#556072" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">USB stick</text>
+<circle cx="40" cy="415" r="11" fill="none" stroke="#556072" stroke-width="2"/>
+<text x="66" y="420" font-size="13" fill="#556072" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Write</text>
+<circle cx="40" cy="473" r="11" fill="none" stroke="#556072" stroke-width="2"/>
+<text x="66" y="478" font-size="13" fill="#556072" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Done</text>
+<rect x="286" y="22" width="36" height="18" rx="9" fill="#f5a524" />
+<circle cx="313" cy="31" r="7" fill="#ffffff"/>
+<text x="332" y="35" font-size="10" fill="#8b98a9" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Simulation</text>
+<rect x="398" y="21" width="92" height="20" rx="10" fill="#1a212d" stroke="#f5a524" stroke-width="1" />
+<text x="409" y="35" font-size="10" fill="#f5a524" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Simulation</text>
+<rect x="854" y="20" width="110" height="24" rx="12" fill="#1a212d" stroke="#273142" stroke-width="1" />
+<rect x="858" y="22" width="48" height="20" rx="10" fill="#19d3c5" />
+<text x="882" y="36" font-size="11" fill="#06121a" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="middle">EN</text>
+<text x="934" y="36" font-size="11" fill="#8b98a9" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="middle">ES</text>
+<text x="286" y="84" font-size="22" fill="#e6edf3" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Review everything</text>
+<text x="286" y="112" font-size="12" fill="#8b98a9" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Check the settings. Nothing has been written yet.</text>
+<rect x="814" y="588" width="150" height="38" rx="19.0" fill="url(#g)" opacity="1"/>
+<text x="889.0" y="611.0" font-size="12" fill="#06121a" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="middle">Next  →</text>
+<rect x="684" y="588" width="120" height="38" rx="19.0" fill="#1a212d" stroke="#273142" stroke-width="1" />
+<text x="744.0" y="611.0" font-size="12" fill="#e6edf3" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="middle">Back</text>
+<rect x="286" y="140" width="163" height="100" rx="8" fill="#1a212d" stroke="#273142" stroke-width="1" />
+<text x="296" y="158" font-size="10" fill="#8b98a9" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Distribution</text>
+<text x="296" y="180" font-size="10" fill="#e6edf3" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Ubuntu Server</text>
+<rect x="457" y="140" width="163" height="100" rx="8" fill="#1a212d" stroke="#273142" stroke-width="1" />
+<text x="467" y="158" font-size="10" fill="#8b98a9" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">ISO</text>
+<rect x="467" y="170" width="141" height="20" rx="10" fill="#1a212d" stroke="#2ecc71" stroke-width="1" />
+<text x="478" y="184" font-size="10" fill="#2ecc71" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Checksum verified</text>
+<text x="467" y="210" font-size="10" fill="#e6edf3" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">File: ubuntu-...amd64.iso</text>
+<rect x="628" y="140" width="163" height="100" rx="8" fill="#1a212d" stroke="#273142" stroke-width="1" />
+<text x="638" y="158" font-size="10" fill="#8b98a9" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Host and user</text>
+<text x="638" y="180" font-size="10" fill="#e6edf3" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Host: web01</text>
+<text x="638" y="195" font-size="10" fill="#e6edf3" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">User: admin</text>
+<text x="638" y="210" font-size="10" fill="#e6edf3" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">SSH keys: 1, password: no</text>
+<rect x="799" y="140" width="163" height="100" rx="8" fill="#1a212d" stroke="#273142" stroke-width="1" />
+<text x="809" y="158" font-size="10" fill="#8b98a9" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Network</text>
+<text x="809" y="180" font-size="10" fill="#e6edf3" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">DHCP</text>
+<rect x="286" y="262" width="14" height="14" rx="3" fill="#1a212d" stroke="#273142" stroke-width="1" />
+<text x="310" y="274" font-size="11" fill="#e6edf3" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Fully unattended install</text>
+<text x="310" y="292" font-size="10" fill="#8b98a9" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Off (default): the installer pauses and asks before it erases any disk.</text>
+<text x="286" y="324" font-size="10" fill="#8b98a9" font-weight="normal" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="start">Answer file (read-only; password hash masked, SSH keys shortened)</text>
+<rect x="286" y="332" width="678" height="236" rx="4" fill="#1a212d" stroke="#273142" stroke-width="1" />
+<text x="296" y="352" font-size="10" fill="#8b98a9" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" text-anchor="start">#cloud-config</text>
+<text x="296" y="368" font-size="10" fill="#19d3c5" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" text-anchor="start">autoinstall:</text>
+<text x="296" y="384" font-size="10" fill="#e6edf3" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" text-anchor="start">  version: 1</text>
+<text x="296" y="400" font-size="10" fill="#8b98a9" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" text-anchor="start">  # Installer pauses at the storage step and asks before erasing.</text>
+<text x="296" y="416" font-size="10" fill="#19d3c5" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" text-anchor="start">  interactive-sections:</text>
+<text x="296" y="432" font-size="10" fill="#e6edf3" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" text-anchor="start">    - storage</text>
+<text x="296" y="448" font-size="10" fill="#556072" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" text-anchor="start">  (illustrative excerpt)</text>
+<text x="296" y="464" font-size="10" fill="#19d3c5" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" text-anchor="start">  user-data:</text>
+<text x="296" y="480" font-size="10" fill="#e6edf3" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" text-anchor="start">    hostname: web01</text>
+<text x="296" y="496" font-size="10" fill="#f5a524" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" text-anchor="start">    password: "$6$********"</text>
+<text x="296" y="512" font-size="10" fill="#19d3c5" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" text-anchor="start">  ssh:</text>
+<text x="296" y="528" font-size="10" fill="#e6edf3" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" text-anchor="start">    allow-pw: false</text>
+<rect x="0" y="640" width="1000" height="28" fill="#000"/>
+<text x="500" y="659" font-size="13" fill="#f5a524" font-weight="bold" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" text-anchor="middle">MOCKUP / ILLUSTRATION — not a screenshot. Page 4: Review (summary cards, masked answer file, unattended OFF)</text>
+</svg>
