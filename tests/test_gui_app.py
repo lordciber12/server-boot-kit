@@ -48,7 +48,9 @@ class AppTests(unittest.TestCase):
         from server_boot_kit.gui.pages.usb import UsbPage
         self.assertIsInstance(sh.pages["review"], ReviewPage)
         self.assertIsInstance(sh.pages["usb"], UsbPage)
-        for s in STEPS[5:]:
+        from server_boot_kit.gui.pages.write import WritePage
+        self.assertIsInstance(sh.pages["write"], WritePage)
+        for s in STEPS[6:]:
             self.assertIsInstance(sh.pages[s], PlaceholderPage)
         self.assertEqual(sh.current, "welcome")
         self.assertFalse(sh.back_btn.enabled)

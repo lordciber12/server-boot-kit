@@ -361,6 +361,11 @@ from .i18n_review_usb import EN as _RU_EN, ES as _RU_ES  # noqa: E402
 STRINGS["en"].update(_RU_EN)
 STRINGS["es"].update(_RU_ES)
 
+from .i18n_write import EN as _W_EN, ES as _W_ES  # noqa: E402
+
+STRINGS["en"].update(_W_EN)
+STRINGS["es"].update(_W_ES)
+
 
 def t(key, lang=DEFAULT_LANG, **params):
     """Translate ``key``; falls back to English, then to the key itself."""

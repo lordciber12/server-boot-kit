@@ -65,13 +65,15 @@ class PlaceholderPage(Page):
 
 
 def build_pages(shell, parent):
-    """One page per wizard step (welcome, iso, identity, review and usb are real; write and done are placeholders)."""
+    """One page per wizard step (welcome, iso, identity, review, usb and write are real; done is a placeholder)."""
     from .identity import IdentityPage
     from .iso import IsoPage
     from .review import ReviewPage
     from .usb import UsbPage
     from .welcome import WelcomePage
-    real = {"welcome": WelcomePage, "iso": IsoPage, "identity": IdentityPage, "review": ReviewPage, "usb": UsbPage}
+    from .write import WritePage
+    real = {"welcome": WelcomePage, "iso": IsoPage, "identity": IdentityPage, "review": ReviewPage, "usb": UsbPage,
+            "write": WritePage}
     pages = {}
     for step in STEPS:
         cls = real.get(step) or type("Placeholder_" + step, (PlaceholderPage,), {"key": step})

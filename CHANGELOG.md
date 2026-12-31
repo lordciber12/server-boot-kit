@@ -1,5 +1,42 @@
 # Changelog
 
+## [Unreleased] - step 2B-2b: Write page
+
+### Added
+- `gui/pages/write.py` (step 6): animated progress bar, a step checklist ticking from the plan steps, a log pane,
+  **Cancel**, a clear error state and the final success screen. The page starts only when the user presses the
+  button.
+  - **Simulation by default**: the plan from `plan.build_plan` goes through `runner.run_plan(execute=False)`, which
+    records the commands and executes nothing. `SERVER_BOOT_KIT_SIMULATE=1` locks simulation ON.
+  - **Real write only** if the simulation switch is OFF, the env lock is not set, the typed device id from the USB
+    page is still in the wizard state, and the process already has root/Administrator rights. Missing rights are
+    shown as a dedicated error (what to do: start the program yourself with sudo / an elevated PowerShell); the
+    program never elevates itself and nothing is staged or run in that case.
+  - **Success screen** with the "how to boot from the USB" steps. After a simulation it says in a banner that it
+    was ONLY A SIMULATION and that the USB stick was NOT written and will not boot.
+  - Cancel stops before the next step starts (a running command is never killed). After a real write was
+    cancelled or failed the stick may be half-written; the page says so and offers "Try again".
+  - Going Back after a finished/failed write discards the result, so it cannot satisfy a later visit.
+- Non-tk logic in `gui/write_logic.py` (`WriteController`): the worker thread only posts events to a queue; the UI
+  thread applies them to the wizard's `WriteProgress` (`drain()`), so the model has a single writer. Includes the
+  progress model (`display_fraction`: the step in flight counts half), cancel, error mapping (`map_error`:
+  privileges / safety / step / invalid / operation / io / unexpected) and ISO inspection and staging that reuse
+  `iso9660` and `bootpatch`. In simulation no extraction happens and no staging folder is created.
+- English and Spanish strings in `i18n_write.py`; parity/usage test `test_i18n_write`.
+- Tests: `test_write_logic` (headless; includes a test that traps `subprocess`, `os.system` etc. and asserts no
+  process is started in simulation, and real-mode tests with a fake runner), `test_gui_pages_6` (walks all 7 pages
+  end to end in simulation with fake devices and a fake ISO; skips without a display).
+- `tools/screenshot_write.py` and `docs/screenshots/page-6-write.png` (real capture under Xvfb, simulated data,
+  mid-run).
+
+### Changed
+- `PlaceholderPage` now only backs the Done page (`test_gui_app` updated).
+
+### Not verified
+Real USB devices, Windows, real ISOs/network, human visual review of the screenshot, Python 3.8 (run on Python
+3.13, Tk 8.6, Xvfb). The real-write path is covered only with a fake runner. The Done page (7) is still a
+placeholder.
+
 ## [Unreleased] - step 2B-2a: Review page + USB page
 
 ### Added
