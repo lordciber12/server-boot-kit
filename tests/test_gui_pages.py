@@ -2,6 +2,7 @@
 
     xvfb-run -a python -m unittest tests.test_gui_pages
 """
+import gc
 import hashlib
 import os
 import tempfile
@@ -24,7 +25,12 @@ class PageTests(unittest.TestCase):
     def make(self, lang="en"):
         from server_boot_kit.gui.app import Shell
         from server_boot_kit.gui.wizard import WizardController
+        # Collect garbage tk Variables of earlier tests HERE (main thread). Otherwise the cyclic GC can run their
+        # __del__ inside a download worker thread, where each Tcl call blocks ~1 s waiting for the main loop and
+        # the 5 s wait() below times out (a latent, allocation-timing dependent flake).
+        gc.collect()
         self.top = tk.Toplevel(_ROOT)
+        self.addCleanup(gc.collect)
         self.addCleanup(self.top.destroy)
         self.ctl = WizardController(environ={})
         self.sh = Shell(tk, self.top, self.ctl, lang, pulse=False, animate=False)
